@@ -1,0 +1,23 @@
+import random
+
+def generate_random_list():
+    random_list = []
+    for i in range(10):
+        random_list.append(random.randint(1, 100))
+    return random_list
+
+def check_prime(num):
+    if num < 2:
+        return False
+    for i in range(2, int(num**0.5) + 1):
+        if num % i == 0:
+            return False
+    return True
+
+random_numbers = generate_random_list()
+
+for num in random_numbers:
+    if check_prime(num):
+        print(f"{num} is a prime number")
+    else:
+        print(f"{num} is not a prime number")
